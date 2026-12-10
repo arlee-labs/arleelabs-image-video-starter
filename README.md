@@ -1,91 +1,53 @@
-# Arlee Labs Image & Video Starter (`POST /v1/images/generations` & `/v1/videos/generations`)
+# Arlee Labs — Image, Video & Voice Media Pipeline Starter
 
-Zero-dependency Python 3.10+ stdlib payload builder, exact `Decimal` USD cost estimator, and offline verifier for generating images (**Nano Banana 3** `gemini-nano-banana-3` and **Nano Banana 2** `gemini-3.1-flash-image`) and asynchronous videos (**Lancelot Video** `lancelot-video`) through **Arlee Labs** (`https://api.arleelabs.com/v1`).
+Zero-dependency Python 3.10+ media pipeline builder, payload validator, and hourly-quota batch planner for **Arlee Labs** (`https://api.arleelabs.com`).
 
-## Canonical Links & Documentation
+Built for high-volume creative automation on a flat monthly subscription with clear hourly image/voice quotas, monthly video credits, and explicit parallel job caps.
 
-- **Website:** [https://arleelabs.com](https://arleelabs.com)
-- **Nano Banana API Guide:** [https://arleelabs.com/nano-banana-api](https://arleelabs.com/nano-banana-api)
-- **Nano Banana Pricing Comparison:** [https://arleelabs.com/compare/nano-banana-pricing](https://arleelabs.com/compare/nano-banana-pricing)
-- **GPT Image Pricing Comparison:** [https://arleelabs.com/compare/gpt-image-pricing](https://arleelabs.com/compare/gpt-image-pricing)
-- **Grok Image Pricing Comparison:** [https://arleelabs.com/compare/grok-image-pricing](https://arleelabs.com/compare/grok-image-pricing)
-- **Live Model Catalog (138 models):** [https://arleelabs.com/models](https://arleelabs.com/models)
-- **API Reference:** [https://arleelabs.com/docs/api-reference](https://arleelabs.com/docs/api-reference)
-- **Public OpenAPI Specification:** [https://arleelabs.com/api/public/openapi.json](https://arleelabs.com/api/public/openapi.json)
+## Quick Verification (Offline by Default)
 
----
-
-## Verified Endpoints & Published USD Rates
-
-### Image Generation (`POST https://api.arleelabs.com/v1/images/generations`)
-
-| Model | Exact Model ID | `1K` | `2K` | `4K` | `8K` |
-|---|---|---|---|---|---|
-| **Nano Banana 3** | `gemini-nano-banana-3` | **$0.01008** | **$0.01512** | **$0.0339** | **$0.10206** |
-| **Nano Banana 2** | `gemini-3.1-flash-image` | **$0.0201** | **$0.0303** | **$0.0453** | — |
-
-### Video Generation (`POST https://api.arleelabs.com/v1/videos/generations`)
-
-| Model | Exact Model ID | Format & Audio | Promo Rate (USD) | Post-Promo Rate (USD) |
-|---|---|---|---|---|
-| **Lancelot Video** | `lancelot-video` | 10s 720p (`16:9` or `9:16`) with native audio | **$0.01** / clip | **$0.02** / clip |
-
-Poll asynchronous video jobs via `GET https://api.arleelabs.com/v1/videos/generations/{job_id}` using `Authorization: Bearer $ARLEE_API_KEY`.
-
-> **Billing & Operator:** Customers pay by card in USD against one prepaid balance. Arlee Labs is operated by Arlee, LLC, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA (`admin@arleelabs.com`).
-
----
-
-## Quickstart (`curl`)
-
-### 1. Nano Banana 3 Image Generation (`1K`)
+`verify_arlee_media_pipeline.py` defaults to `--dry-run` (zero network requests, zero API keys needed):
 
 ```bash
-curl -sS https://api.arleelabs.com/v1/images/generations \
-  -H "Authorization: Bearer $ARLEE_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "gemini-nano-banana-3",
-    "prompt": "Minimalist ceramic pour-over coffee dripper on pale oak, crisp daylight, product photography",
-    "size": "1K",
-    "n": 1
-  }'
+python3 verify_arlee_media_pipeline.py
+python3 verify_arlee_media_pipeline.py --plan pro --images 1200 --videos 45 --speech-chars 400000 --speech-model eleven_v4
+python3 -m unittest discover -s . -p "test_*.py" -v
 ```
 
-### 2. Lancelot Video Generation (`9:16` with native audio)
+## Included Media Models (Live Catalog)
 
-```bash
-curl -sS https://api.arleelabs.com/v1/videos/generations \
-  -H "Authorization: Bearer $ARLEE_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{
-    "model": "lancelot-video",
-    "prompt": "Slow dolly shot of steam rising from fresh espresso, warm morning window light, gentle ambient sound",
-    "aspect_ratio": "9:16"
-  }'
-```
+| Modality | Endpoint | Live Model IDs |
+| --- | --- | --- |
+| **Images (6)** | `POST /v1/images/generations` | `nano-banana-3`, `nano-banana-2.1`, `nano-banana-pro`, `nano-banana-2-lite`, `chatgpt-image-2.6-fast`, `chatgpt-image-2.6-thinking` |
+| **Video (2)** | `POST /v1/videos/generations` + `GET /v1/videos/generations/{id}` | `gemini-omni-1.2-flash`, `veo-3.1-lite` |
+| **Voice (3)** | `POST /v1/audio/speech` | `eleven_v4`, `eleven_v4_turbo`, `gemini-3.8-flash-tts` |
 
----
+## Plan Quotas & Concurrency Caps
 
-## Offline Verifier, Cost Estimator & `--dry-run` CLI (`verify_arlee_media_pipeline.py`)
+- **Trial:** 3 days for `$5` · **Beta seats:** up to 10 beta seats at a time (beta price locked while subscribed) · Card via Stripe in USD.
+- **Resets:** hourly image and voice quotas reset at the top of every hour (UTC). Video credits renew monthly on your billing date and do not roll over.
 
-Run the zero-dependency Python 3.10+ stdlib tool to validate image and video payloads, check HTTPS media URLs, compute exact `Decimal` USD batch costs, and preview requests with `--dry-run` and **zero network calls**:
+| Plan | Beta | Regular | Images / hr | Voice chars / hr | ElevenLabs / mo | Gemini TTS / day | Video credits / mo | Parallel jobs |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| **Creator** | `$39/mo` | `$79/mo` | `125` | `200,000` | `1,500,000` | `500,000` | `60` | `5` |
+| **Pro** | `$119/mo` | `$239/mo` | `500` | `500,000` | `3,500,000` | `1,000,000` | `150` | `15` |
+| **Business** | `$199/mo` | `$399/mo` | `1,000` | `1,000,000` | `7,000,000` | `2,000,000` | `600` | `25` |
 
-```bash
-# Default offline self-check (0 network calls, prints JSON with "ok": true)
-python3 -B verify_arlee_media_pipeline.py
+## Async Video Job Lifecycle & Safe Retries
 
-# Dry-run Nano Banana 3 image request + exact USD cost estimate
-python3 -B verify_arlee_media_pipeline.py --dry-run \
-  --model gemini-nano-banana-3 \
-  --tier 4K \
-  --count 10 \
-  --prompt "Architectural concrete pavilion at dusk, warm interior glow"
+1. Start a job with `POST https://api.arleelabs.com/v1/videos/generations` and a unique `Idempotency-Key` (`^[A-Za-z0-9_.:-]{1,128}$`). The API answers `202 Accepted` with `{ "id": "...", "status": "queued" }`.
+2. Poll `GET https://api.arleelabs.com/v1/videos/generations/{id}` until `status` reaches a terminal state:
+   - `succeeded`: retrieve the output URL from `data[0].url` (or `url`).
+   - `failed`: safe to start a new job with a new `Idempotency-Key`.
+   - `ambiguous`: outcome could not be confirmed; contact `admin@arleelabs.com` before retrying so credits are not double-spent.
+3. On HTTP `429`, read `Retry-After` (seconds) and `error.resets_at` (ISO-8601 UTC) before starting the next wave.
 
-# Dry-run Lancelot Video request + promo/post-promo USD cost estimate
-python3 -B verify_arlee_media_pipeline.py --dry-run \
-  --model lancelot-video \
-  --aspect-ratio 9:16 \
-  --count 100 \
-  --prompt "Vertical product showcase of running shoes on wet asphalt, crisp foley audio"
-```
+## Links
+
+- [Pricing & Limits](https://arleelabs.com/pricing)
+- [API Reference](https://arleelabs.com/docs/api-reference)
+- [Public OpenAPI 3.1](https://arleelabs.com/api/public/openapi.json)
+- [MCP Guide](https://arleelabs.com/docs/mcp)
+- [FAQ](https://arleelabs.com/faq) · [Contact](https://arleelabs.com/contact)
+
+Operated by **Arlee, LLC**, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA (`admin@arleelabs.com`).
