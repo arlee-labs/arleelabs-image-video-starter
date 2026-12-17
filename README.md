@@ -2,7 +2,7 @@
 
 ## Try it offline
 
-
+Run the media planner tests before building a batch.
 
 ```sh
 python3 -B -m unittest discover -s .
@@ -10,7 +10,7 @@ python3 -B -m unittest discover -s .
 
 ![Excerpt from the offline run](offline-preview.png)
 
-[Open the guide](https://arleelabs.com/?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=quickstart)
+[Compare plan limits](https://arleelabs.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=quickstart)
 
 Zero-dependency Python 3.10+ media pipeline builder, payload validator, and hourly-quota batch planner for **Arlee Labs** (`https://api.arleelabs.com`).
 
