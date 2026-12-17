@@ -1,5 +1,17 @@
 # Arlee Labs — Image, Video & Voice Media Pipeline Starter
 
+## Try it offline
+
+Run the media planner tests before building a batch.
+
+```sh
+python3 -B -m unittest discover -s .
+```
+
+![Excerpt from the offline run](offline-preview.png)
+
+[Compare plan limits](https://arleelabs.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=quickstart)
+
 Zero-dependency Python 3.10+ media pipeline builder, payload validator, and hourly-quota batch planner for **Arlee Labs** (`https://api.arleelabs.com`).
 
 Built for high-volume creative automation on a flat monthly subscription with clear hourly image/voice quotas, monthly video credits, and explicit parallel job caps.
@@ -44,10 +56,10 @@ python3 -m unittest discover -s . -p "test_*.py" -v
 
 ## Links
 
-- [Pricing & Limits](https://arleelabs.com/pricing)
-- [API Reference](https://arleelabs.com/docs/api-reference)
-- [Public OpenAPI 3.1](https://arleelabs.com/api/public/openapi.json)
-- [MCP Guide](https://arleelabs.com/docs/mcp)
-- [FAQ](https://arleelabs.com/faq) · [Contact](https://arleelabs.com/contact)
+- [Pricing & Limits](https://arleelabs.com/pricing?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=guide)
+- [API Reference](https://arleelabs.com/docs/api-reference?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=guide)
+- [Public OpenAPI 3.1](https://arleelabs.com/api/public/openapi.json?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=guide)
+- [MCP Guide](https://arleelabs.com/docs/mcp?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=guide)
+- [FAQ](https://arleelabs.com/faq?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=guide) · [Contact](https://arleelabs.com/contact?utm_source=github&utm_medium=readme&utm_campaign=arleelabs-image-video-starter&utm_content=guide)
 
 Operated by **Arlee, LLC**, 2810 N Church St, STE 91730, Wilmington, DE 19802, USA (`admin@arleelabs.com`).
